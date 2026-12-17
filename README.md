@@ -1,6 +1,12 @@
 # Sub-Store Scripts
 
-在 Sub-Store 的订阅或组合订阅中添加「脚本操作」，选择「链接」，粘贴脚本地址后预览节点列表。
+在 Sub-Store 对应的订阅、组合订阅或文件中添加「脚本操作」，选择「链接」，粘贴地址后预览结果。
+
+| 脚本 | 使用位置 | 用途 |
+| --- | --- | --- |
+| [rename.js](./rename.js) | 订阅、组合订阅 | 按节点名识别地区并编号 |
+| [entrance.js](./entrance.js) | 订阅、组合订阅 | 查询节点入口的地区和运营商 |
+| [mihomo.js](./mihomo.js) | Mihomo 配置文件 | 生成 DNS、策略组和分流规则 |
 
 ## [节点重命名 · rename.js](./rename.js)
 
@@ -60,3 +66,21 @@ https://raw.githubusercontent.com/KiritoXDone/Sub-Store-Scripts/main/rename.js#f
 脚本内置 249 个 ISO 3166-1 地区代码，中文和英文名称参考 Node.js 的 `Intl.DisplayNames`，并补充常见城市和别名。可在 `regions` 表的对应行末尾添加别名。
 
 使用 Node.js 24 运行 `node --test`，无需安装依赖。
+
+## [入口检测 · entrance.js](./entrance.js)
+
+```text
+https://raw.githubusercontent.com/KiritoXDone/Sub-Store-Scripts/main/entrance.js
+```
+
+默认使用 HTTP 将节点服务器地址发送给 `ip-api.com` 查询。若只希望本地查询，可在已配置 GeoIP 和 ASN 数据库的环境中添加 `#internal`，并确保节点服务器地址为 IP。脚本不主动解析域名。
+
+原样收录自 [xream/scripts 的 ed9d99b](https://github.com/xream/scripts/blob/ed9d99b10865aaf175cb58d3a5f9dfcf2bf3231b/surge/modules/sub-store-scripts/check/entrance.js)，该文件使用 [GPL-3.0](./LICENSES/entrance-GPL-3.0.txt)。完整参数见脚本开头。
+
+## [Mihomo 分流 · mihomo.js](./mihomo.js)
+
+```text
+https://raw.githubusercontent.com/KiritoXDone/Sub-Store-Scripts/main/mihomo.js
+```
+
+输入配置需要包含节点或代理提供者。脚本会覆盖 `dns`、`proxy-groups`、`rule-providers` 和 `rules`，并为已有节点开启 UDP。Mihomo 客户端仍会按配置从外部下载规则集和图标。
